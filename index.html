@@ -32,6 +32,7 @@
   .facts { color:var(--dim); font-size:16px; }
   .status { display:inline-block; margin:18px 0 6px; padding:6px 14px; border:1px solid var(--dim); border-radius:20px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
   .foto figure { margin:0; }
+  .foto video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#000; cursor:pointer; }
   .foto img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
   .carta { background:var(--carta); color:#1b3d70; }
   .carta a { color:var(--blu); }
@@ -66,6 +67,7 @@
   <figure><img src="img/soffitta.jpg" alt="A paper dog looks through a telescope in an attic bedroom at night" loading="lazy" width="1920" height="1080"></figure>
   <figure><img src="img/bosco.jpg" alt="A girl with a torch and a dog in a paper pine forest at night" loading="lazy" width="1920" height="1080"></figure>
   <figure><img src="img/stella.jpg" alt="Two girls and a dog sit on a paper hill, looking at a star" loading="lazy" width="1920" height="1080"></figure>
+  <figure><video id="trailer" src="video/trailer.mp4" poster="img/trailer_poster.jpg" muted playsinline loop preload="metadata" aria-label="WOW! trailer"></video></figure>
   <figure><img src="img/casa.jpg" alt="A paper village in the mountains with a dog shelter" loading="lazy" width="1920" height="1080"></figure>
   <figure><img src="img/gallo.jpg" alt="A paper rooster with big blue eyes" loading="lazy" width="1920" height="1080"></figure>
   <figure><img src="img/auto.jpg" alt="An orange paper car on a mountain road" loading="lazy" width="1920" height="1080"></figure>
@@ -78,5 +80,10 @@
   </section>
   <footer><a href="https://seenfilm.com">Seenfilm</a> · <a href="mailto:stefano@seenfilm.com">stefano@seenfilm.com</a></footer>
 </div>
+<script>
+(function(){var v=document.getElementById('trailer');if(!v)return;
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:0.5}).observe(v);
+v.addEventListener('click',function(){v.muted=!v.muted;if(v.paused)v.play()});})();
+</script>
 </body>
 </html>
